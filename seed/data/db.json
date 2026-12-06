@@ -1,0 +1,489 @@
+{
+  "users": [],
+  "adminAllowlist": [],
+  "elevationCodes": [],
+  "departments": [
+    {
+      "id": "dept-nursing",
+      "slug": "nursing",
+      "title": "پرستاری و مراقبت‌های بالینی",
+      "description": "آموزش نظام‌مند بر پایه ۱۲ دستگاه فیزیولوژیک بدن انسان؛ منطبق بر ساختار فصول مرجع داخلی-جراحی برونر و سودارث (Brunner & Suddarth).",
+      "systemCount": 12,
+      "resourceCount": 24
+    },
+    {
+      "id": "dept-medicine",
+      "slug": "medicine",
+      "title": "پزشکی و تخصص‌های بالینی",
+      "description": "مسیر جامع آموزشی بالینی به تفکیک دستگاه‌های ارگانیک، تخصص‌های ماژور قلب، ریه، گوارش، کلیه، غدد، اعصاب و طب اورژانس.",
+      "systemCount": 10,
+      "resourceCount": 18
+    },
+    {
+      "id": "dept-pharmacy",
+      "slug": "pharmacy",
+      "title": "داروسازی و فارماکوتراپی",
+      "description": "مسیر علمی دارو از مبانی فارماکولوژی و فارماکوکینتیک تا فارماکوتراپی مبتنی بر شواهد، تداخلات دارویی و پایش ایمنی بالینی.",
+      "systemCount": 8,
+      "resourceCount": 12
+    },
+    {
+      "id": "dept-dentistry",
+      "slug": "dentistry",
+      "title": "دندان‌پزشکی و جراحی دهان",
+      "description": "آموزش علوم دندان‌پزشکی شامل پاتولوژی دهان، تشخیص، پریودنتولوژی، ترمیمی، اندودانتیکس و جراحی فک و صورت.",
+      "systemCount": 6,
+      "resourceCount": 8
+    },
+    {
+      "id": "dept-allied-health",
+      "slug": "allied-health",
+      "title": "پیراپزشکی و مامایی",
+      "description": "مراقبت‌های بالینی مامایی، هوشبری، اتاق عمل، فوریت‌های پزشکی و علوم آزمایشگاهی بالینی.",
+      "systemCount": 6,
+      "resourceCount": 10
+    },
+    {
+      "id": "dept-basic-sciences",
+      "slug": "basic-sciences",
+      "title": "علوم پایه پزشکی و ژنتیک",
+      "description": "فیزیولوژی پایه، بیوشیمی بالینی، ژنتیک پزشکی، ایمونولوژی و آناتومی ارگان‌های بدن.",
+      "systemCount": 8,
+      "resourceCount": 14
+    }
+  ],
+  "team": [
+    {
+      "name": "آرش آماده طاهری",
+      "role": "بنیان‌گذار و مدیرعامل (CEO)",
+      "group": "founder",
+      "image": "/team/Arash.jpg",
+      "id": "team-1",
+      "imageUrl": "/team/Arash.jpg",
+      "order": 1,
+      "isActive": true,
+      "tier": 1
+    },
+    {
+      "name": "علی‌اصغر معینی پور",
+      "role": "فوق‌تخصص جراحی قلب",
+      "group": "faculty",
+      "image": "/team/moeinipour.png",
+      "id": "team-2",
+      "imageUrl": "/team/moeinipour.png",
+      "order": 2,
+      "isActive": true,
+      "tier": 2
+    },
+    {
+      "name": "یاسمین معینی پور",
+      "role": "پزشک و پژوهشگر بین‌المللی",
+      "group": "faculty",
+      "image": "/team/moeinipoury.png",
+      "id": "team-3",
+      "imageUrl": "/team/moeinipoury.png",
+      "order": 3,
+      "isActive": true,
+      "tier": 2
+    },
+    {
+      "name": "فرهاد صمدیه",
+      "role": "پرفیوژنیست و رئیس هیات مدیره بایونوا",
+      "group": "faculty",
+      "image": "/team/samade.png",
+      "id": "team-4",
+      "imageUrl": "/team/samade.png",
+      "order": 4,
+      "isActive": true,
+      "tier": 2
+    },
+    {
+      "name": "هستی داعی",
+      "role": "نایب رئیس هیات مدیره و مدیر ارشد بایونوا",
+      "group": "managers",
+      "image": "/team/Hasti.jpeg",
+      "id": "team-5",
+      "imageUrl": "/team/Hasti.jpeg",
+      "order": 5,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "حسین دستوری",
+      "role": "عضو هیات مدیره و مدیر عملیاتی بایونوا",
+      "group": "managers",
+      "image": "/team/Hossine.png",
+      "id": "team-6",
+      "imageUrl": "/team/Hossine.png",
+      "order": 6,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "سوگل امام‌وردی",
+      "role": "مدیر برندیگ و مارکتینگ",
+      "group": "managers",
+      "image": "/team/Sogol.jpg",
+      "id": "team-7",
+      "imageUrl": "/team/Sogol.jpg",
+      "order": 7,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "فاطمه صادقی",
+      "role": "مدیر دپارتمان پژوهش",
+      "group": "managers",
+      "image": "/team/Fatemeh.jpg",
+      "id": "team-10",
+      "imageUrl": "/team/Fatemeh.jpg",
+      "order": 8,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "مبینا کریمی",
+      "role": "مدیر دپارتمان آموزش",
+      "group": "managers",
+      "image": "/team/Mobina.jpg",
+      "id": "team-9",
+      "imageUrl": "/team/Mobina.jpg",
+      "order": 9,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "سینا ضیائی",
+      "role": "متخصص فناوری اطلاعات",
+      "group": "managers",
+      "image": "/team/Sina.png",
+      "id": "team-8",
+      "imageUrl": "/team/Sina.png",
+      "order": 10,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "سحر دلاور",
+      "role": "معاون ارشد بایونوا",
+      "group": "deputies",
+      "image": "/team/sahar.jpg",
+      "id": "team-11",
+      "imageUrl": "/team/sahar.jpg",
+      "order": 11,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "هدا پیک",
+      "role": "معاون پژوهشی",
+      "group": "deputies",
+      "image": "/team/hoda.jpg",
+      "id": "team-12",
+      "imageUrl": "/team/hoda.jpg",
+      "order": 12,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "فاطمه ذاکریان",
+      "role": "معاون آموزشی",
+      "group": "deputies",
+      "image": "/team/fatemeh za.jpg",
+      "id": "team-13",
+      "imageUrl": "/team/fatemeh za.jpg",
+      "order": 13,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "رها آشکار",
+      "role": "معاون روابط عمومی",
+      "group": "deputies",
+      "image": "/team/raha.png",
+      "id": "team-14",
+      "imageUrl": "/team/raha.png",
+      "order": 14,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "سیده مهلا حسینی امین",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/mahla.PNG",
+      "id": "team-15",
+      "imageUrl": "/team/mahla.PNG",
+      "order": 15,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "فاطمه میرزابابایی مزرعه آخوند",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/mirza.jpg",
+      "id": "team-16",
+      "imageUrl": "/team/mirza.jpg",
+      "order": 16,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "مرضیه رضائی",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/rezaei.jpg",
+      "id": "team-17",
+      "imageUrl": "/team/rezaei.jpg",
+      "order": 17,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "نغمه تشکری",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/nagm.JPG",
+      "id": "team-18",
+      "imageUrl": "/team/nagm.JPG",
+      "order": 18,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "سحر‌سادات مظفری",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/sahar m.jpg",
+      "id": "team-19",
+      "imageUrl": "/team/sahar m.jpg",
+      "order": 19,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "مریم معراجی نسب",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/maryam.png",
+      "id": "team-20",
+      "imageUrl": "/team/maryam.png",
+      "order": 20,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "آیلین جعفری نیا",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/ailin.jpg",
+      "id": "team-21",
+      "imageUrl": "/team/ailin.jpg",
+      "order": 21,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "مهسا محمدزاده کرمانی",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/mahsa.jpg",
+      "id": "team-22",
+      "imageUrl": "/team/mahsa.jpg",
+      "order": 22,
+      "isActive": true,
+      "tier": 3
+    },
+    {
+      "name": "مینا شریعت",
+      "role": "پژوهشگر",
+      "group": "researchers",
+      "image": "/team/mina.jpg",
+      "id": "team-23",
+      "imageUrl": "/team/mina.jpg",
+      "order": 23,
+      "isActive": true,
+      "tier": 3
+    }
+  ],
+  "courses": [],
+  "news": [],
+  "podcasts": [],
+  "notes": [],
+  "discountCodes": [],
+  "telegramLeads": [],
+  "orders": [],
+  "auditLogs": [],
+  "apiKeys": [],
+  "botConfig": {
+    "status": "inactive"
+  },
+  "companyBankDetails": {},
+  "notifications": [],
+  "socialLinks": [
+    {
+      "id": "soc-1",
+      "platform": "instagram",
+      "title": "اینستاگرام بایونوا",
+      "url": "https://www.instagram.com/bionova_ac",
+      "icon": "Instagram",
+      "active": true,
+      "showInHeader": true,
+      "showInFooter": true
+    },
+    {
+      "id": "soc-2",
+      "platform": "telegram",
+      "title": "کانال تلگرام بایونوا",
+      "url": "https://t.me/bionova_ac",
+      "icon": "Send",
+      "active": true,
+      "showInHeader": true,
+      "showInFooter": true
+    },
+    {
+      "id": "soc-3",
+      "platform": "linkedin",
+      "title": "لینکدین شرکت آینده‌سازان زیست‌پژوه",
+      "url": "https://linkedin.com/company/bionova-biotech",
+      "icon": "Linkedin",
+      "active": true,
+      "showInHeader": false,
+      "showInFooter": true
+    },
+    {
+      "id": "soc-4",
+      "platform": "youtube",
+      "title": "یوتیوب بایونوا",
+      "url": "https://www.youtube.com/@Bionova_ac",
+      "icon": "Youtube",
+      "active": true,
+      "showInHeader": false,
+      "showInFooter": true
+    },
+    {
+      "id": "soc-5",
+      "platform": "aparat",
+      "title": "کانال رسمی آپارات",
+      "url": "https://aparat.com/bionova_ac",
+      "icon": "Video",
+      "active": true,
+      "showInHeader": true,
+      "showInFooter": true
+    }
+  ],
+  "reviews": [],
+  "abandonedCheckouts": [],
+  "siteSettings": {
+    "name": "بایونوا",
+    "nameEn": "bionova",
+    "tagline": "خدمات تخصصی آموزش، پژوهش و توسعه زیست‌فناوری و سلامت",
+    "description": "بایونوا، نام تجاری شرکت آینده‌سازان زیست‌پژوه؛ آموزش سلامت و توانمندسازی پژوهشی.",
+    "contact": {
+      "email": "info@bionova.ir",
+      "phone": "۰۹۱۵۴۴۸۰۱۴۲",
+      "address": "مشهد، دانشگاه علوم پزشکی، پردیس دانشگاه، ساختمان شتاب‌دهنده سلامت",
+      "hours": "شنبه تا پنجشنبه، ۹ تا ۲۱"
+    },
+    "about": {
+      "storyLead": "بایونوا، نام تجاری شرکت آینده‌سازان زیست‌پژوه، یک مجموعه‌ی تخصصی در حیطه‌ی خدمات آموزشی و پژوهشی علوم پزشکی است که با هدف توانمندسازی آکادمیک و مهارت‌آموزی دانشجویان و پژوهشگران حوزه‌ی سلامت فعالیت می‌کند.",
+      "storyParagraphs": [
+        "جرقه اولیه‌ی شکل‌گیری بایونوا توسط آرش آماده طاهری (پژوهشگر علوم پزشکی، فعال حوزه‌ی هوش مصنوعی در سلامت و بنیان‌گذار مجموعه) زده شد. او در جریان فعالیت‌های پژوهشی، نگارش مقالات مروری و اورجینال، و همکاری به عنوان داور در ژورنال‌های بین‌المللی، از نزدیک با یک چالش بزرگ در فضای دانشگاهی روبه‌رو شد: وجود فاصله‌ای عمیق میان آموزش‌های تئوری دانشگاه و مهارت‌های عملی لازم برای ورود به دنیای پژوهش‌های استاندارد جهانی.",
+        "بسیاری از دانشجویان مستعد علوم پزشکی، دندان‌پزشکی و پرستاری با وجود انگیزه‌ی بالا، در نقطه‌ی شروع پژوهش، ایده‌پردازی، تحلیل‌های آماری و نگارش علمی سردرگم می‌شدند. آرش آماده طاهری با تلفیق تجربیات خود در متدولوژی تحقیق، تحلیل داده و فناوری‌های نوین آموزشی، تصمیم گرفت به همراه تیمی از دانشجویان نخبه و با حمایت اساتید و متخصصان برجسته، بایونوا را از یک ایده‌ی استارتاپی به یک شرکت ساختاریافته در قالب سهامی خاص تبدیل کند.",
+        "امروز بایونوا با برگزاری بوت‌کمپ‌ها و کارگاه‌های جامع پژوهشی، ارائه‌ی خدمات منتورینگ تخصصی، راه‌اندازی دپارتمان‌های علمی، تولید پادکست و تدوین جزوات هوشمند (نوانوت)، یک مسیر شفاف و کاربردی ساخته است تا هر دانشجو بتواند از «نقطه‌ی صفر» تا «اجرای مستقل پروژه و چاپ مقالات بین‌المللی» با اطمینان گام بردارد."
+      ],
+      "mission": "ارتقای سطح علمی و توانمندی پژوهشی دانشجویان علوم پزشکی از طریق آموزش‌های مهارت‌محور، منتورینگ تخصصی نگارش مقاله و تسهیل دسترسی به استانداردترین منابع علمی جهانی.",
+      "vision": "تبدیل شدن به مرجع پیشرو در آموزش‌های پژوهشی، نگارش آکادمیک و شبکه‌سازی علمی در حوزه‌ی علوم پزشکی و سلامت در سطح کشور و بین‌الملل.",
+      "values": [
+        {
+          "title": "استاندارد بین‌المللی",
+          "text": "تمامی آموزش‌ها و پژوهش‌ها بر اساس آخرین گایدلاین‌های معتبر جهانی تدوین می‌شوند."
+        },
+        {
+          "title": "آموزش مهارت‌محور",
+          "text": "فراتر از تئوری؛ تمرکز ما بر اجرای عملی پژوهش، تحلیل داده و نگارش علمی است."
+        },
+        {
+          "title": "منتورینگ نتیجه‌گرا",
+          "text": "از شکل‌گیری ایده تا داوری و چاپ مقاله در ژورنال‌های معتبر، گام‌به‌گام کنار شما هستیم."
+        },
+        {
+          "title": "شبکه‌سازی علمی",
+          "text": "ایجاد پلی میان دانشجویان مستعد، پژوهشگران ارشد و اساتید برجسته علوم پزشکی."
+        }
+      ]
+    },
+    "nav": [
+      {
+        "to": "/patient-education",
+        "label": "آموزش به بیمار و خانواده"
+      },
+      {
+        "to": "/departments",
+        "label": "آموزش تخصصی (پرستاری و پزشکی)"
+      },
+      {
+        "to": "/research-education",
+        "label": "هاب آموزش و خدمات پژوهش"
+      },
+      {
+        "to": "/departments/questions",
+        "label": "بانک آزمون‌های بالینی"
+      },
+      {
+        "to": "/about",
+        "label": "درباره ما"
+      },
+      {
+        "to": "/contact",
+        "label": "تماس با ما"
+      }
+    ],
+    "companyName": "آینده‌سازان زیست‌پژوه"
+  },
+  "attendance": [],
+  "certificates": [],
+  "tickets": [],
+  "eventQuestions": [],
+  "adminChat": [],
+  "dispatchedMessages": [],
+  "contactMessages": [],
+  "researchArticles": [],
+  "siteContent": {
+    "home_hero_title": "بایونوا؛ آموزش سلامت و توانمندسازی پژوهشی",
+    "home_hero_tagline": "برای بیماران و خانواده‌ها، کادر درمان و پژوهشگران",
+    "home_hero_cta_primary": "مشاهده دوره‌ها و رویدادها",
+    "home_hero_cta_secondary": "آشنایی با تیم و اساتید",
+    "home_stats_students": "۱,۴۰۰+",
+    "home_stats_students_label": "دانش‌پژوه و محقق آموزش‌دیده",
+    "home_stats_courses": "۳۵+",
+    "home_stats_courses_label": "کارگاه و بوت‌کمپ تخصصی",
+    "home_stats_papers": "۸۵+",
+    "home_stats_papers_label": "مقاله ISI چاپ‌شده با هدایت منتورها",
+    "about_page_title": "درباره بایونوا",
+    "about_page_subtitle": "توسعه زیرساخت‌های آموزش، نوآوری و پژوهش‌های آکادمیک در اکوسیستم سلامت",
+    "about_story_lead": "بایونوا مجموعه‌ای تخصصی در حیطه‌ی خدمات آموزشی و پژوهشی علوم پزشکی است که با هدف توانمندسازی آکادمیک و مهارت‌آموزی دانشجویان و پژوهشگران حوزه‌ی سلامت فعالیت می‌کند.",
+    "about_mission": "ارتقای سطح علمی و توانمندی پژوهشی دانشجویان علوم پزشکی با متدهای روز بین‌المللی و منتورینگ گام‌به‌گام.",
+    "about_vision": "تبدیل شدن به معتبرترین آکادمی تخصصی زیست‌پزشکی، بیوانفورماتیک و هوش مصنوعی سلامت در کشور و منطقه.",
+    "research_header_title": "ریسرچ الرت (Research Alert)",
+    "research_header_desc": "خلاصه‌ی تحلیلی و موثق تازه‌ترین مقالات پژوهشی علوم زیستی با استانداردهای نشر بین‌المللی.",
+    "footer_tagline": "خدمات تخصصی آموزش، پژوهش و توسعه زیست‌فناوری و سلامت",
+    "footer_address": "مشهد، پردیس دانشگاه علوم پزشکی، ساختمان شتاب‌دهنده سلامت بایونوا",
+    "footer_phone": "۰۹۱۵۴۴۸۰۱۴۲",
+    "footer_email": "info@bionova.ir",
+    "footer.company": "آینده‌سازان زیست‌پژوه"
+  },
+  "departmentResources": [],
+  "sessions": [],
+  "repairVersion": 0,
+  "questions": [],
+  "demoSeedVersion": 0,
+  "teamReferenceVersion": 0,
+  "demoCapabilitiesVersion": 0,
+  "threePanelVersion": 0,
+  "productionV2": 1,
+  "companyIdentityVersion": 1,
+  "staffProvisioned": {},
+  "chatStorageV2": 1
+}

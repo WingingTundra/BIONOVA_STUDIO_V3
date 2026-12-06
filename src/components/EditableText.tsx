@@ -1,0 +1,2 @@
+import {useSiteContent} from '@/context/SiteContentContext'
+export function EditableText({contentKey,defaultValue,as:Component='span',className=''}:{contentKey:string;defaultValue:string;multiline?:boolean;label?:string;as?:'p'|'span'|'h1'|'h2'|'h3'|'h4'|'div';className?:string}){const {getContent}=useSiteContent();return <Component className={className}>{getContent(contentKey,defaultValue)}</Component>}

@@ -1,0 +1,50 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    init: true
+    environment:
+      NODE_ENV: production
+      PORT: '3000'
+      APP_BIND_HOST: '0.0.0.0'
+      DATA_ENCRYPTION_KEY: '${DATA_ENCRYPTION_KEY:?Set DATA_ENCRYPTION_KEY in .env}'
+      DEMO_MODE: 'false'
+      APP_TEST_MODE: 'false'
+      STAFF_ACCOUNTS: '${STAFF_ACCOUNTS:-[]}'
+      TRUST_PROXY_MODE: '${TRUST_PROXY_MODE:-direct}'
+      COOKIE_SECURE: '${COOKIE_SECURE:-false}'
+      BACKUP_RETENTION_DAYS: '${BACKUP_RETENTION_DAYS:-7}'
+      SMS_ENABLED: '${SMS_ENABLED:-false}'
+      SMS_AUTO_NOTIFICATIONS: '${SMS_AUTO_NOTIFICATIONS:-false}'
+      SMS_NOTIFICATION_MAX_SEGMENTS: '${SMS_NOTIFICATION_MAX_SEGMENTS:-2}'
+      MELIPAYAMAK_API_KEY: '${MELIPAYAMAK_API_KEY:-}'
+      MELIPAYAMAK_FROM: '${MELIPAYAMAK_FROM:-}'
+      MELIPAYAMAK_MODE: '${MELIPAYAMAK_MODE:-advanced}'
+      MELIPAYAMAK_BODY_ID: '${MELIPAYAMAK_BODY_ID:-}'
+      MELIPAYAMAK_LOGIN_BODY_ID: '${MELIPAYAMAK_LOGIN_BODY_ID:-}'
+      MELIPAYAMAK_PATTERN_ARGS: '${MELIPAYAMAK_PATTERN_ARGS:-}'
+      SMS_SITE_URL: '${SMS_SITE_URL:-}'
+      ATTENDANCE_QR_ENABLED: '${ATTENDANCE_QR_ENABLED:-true}'
+      ATTENDANCE_QR_ROTATION_SECONDS: '${ATTENDANCE_QR_ROTATION_SECONDS:-30}'
+      ATTENDANCE_QR_GRACE_SECONDS: '${ATTENDANCE_QR_GRACE_SECONDS:-5}'
+      ATTENDANCE_QR_STATIC_TTL_MINUTES: '${ATTENDANCE_QR_STATIC_TTL_MINUTES:-15}'
+      EMAIL_LOGIN_REQUIRED: '${EMAIL_LOGIN_REQUIRED:-false}'
+      EMAIL_FROM: '${EMAIL_FROM:-}'
+      EMAIL_API_URL: '${EMAIL_API_URL:-}'
+      EMAIL_API_KEY: '${EMAIL_API_KEY:-}'
+      SMTP_HOST: '${SMTP_HOST:-}'
+      SMTP_PORT: '${SMTP_PORT:-587}'
+      SMTP_USER: '${SMTP_USER:-}'
+      SMTP_PASSWORD: '${SMTP_PASSWORD:-}'
+      TZ: Asia/Tehran
+    ports:
+      - '${BIND_ADDRESS:-127.0.0.1}:${HTTP_PORT:-8080}:3000'
+    volumes:
+      - ./runtime/data:/app/data
+      - ./runtime/uploads:/app/public/uploads
+    stop_grace_period: 30s
+    logging:
+      driver: local
+      options:
+        max-size: '10m'
+        max-file: '3'

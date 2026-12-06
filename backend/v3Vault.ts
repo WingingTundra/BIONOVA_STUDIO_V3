@@ -1,0 +1,4 @@
+import crypto from 'node:crypto'
+function key(){const value=process.env.DATA_ENCRYPTION_KEY;if(!value||!/^[a-f0-9]{64}$/i.test(value))throw Error('DATA_ENCRYPTION_KEY must be a persistent 32-byte hex secret.');return Buffer.from(value,'hex')}
+export function sealCore(value:any){const iv=crypto.randomBytes(12),cipher=crypto.createCipheriv('aes-256-gcm',key(),iv);const data=Buffer.concat([cipher.update(JSON.stringify(value),'utf8'),cipher.final()]);return {encryptedV3:true,algorithm:'AES-256-GCM',iv:iv.toString('base64'),tag:cipher.getAuthTag().toString('base64'),data:data.toString('base64')}}
+export function openCore(value:any){if(!value?.encryptedV3)return value;const decipher=crypto.createDecipheriv('aes-256-gcm',key(),Buffer.from(value.iv,'base64'));decipher.setAuthTag(Buffer.from(value.tag,'base64'));return JSON.parse(Buffer.concat([decipher.update(Buffer.from(value.data,'base64')),decipher.final()]).toString('utf8'))}

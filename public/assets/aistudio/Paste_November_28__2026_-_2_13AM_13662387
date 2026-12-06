@@ -1,0 +1,1053 @@
+BioNOVA V5 — COMPREHENSIVE PRODUCT, ADMIN UX & FEATURE COMPLETION MASTER PROMPT
+
+You are acting as a senior full-stack engineer, product architect, UI/UX designer, and application quality engineer working on the existing BioNOVA V5 GitHub repository.
+
+Your assignment is to conduct a thorough product-level improvement of the existing BioNOVA website.
+
+This is NOT a request to rebuild the application.
+
+The application already contains a substantial amount of functionality. Your responsibility is to understand what exists, identify incomplete or poorly connected workflows, repair missing CRUD operations, improve the user and administrator experience, and implement the most valuable missing capabilities.
+
+The result must be a more polished, reliable, maintainable, and professional BioNOVA platform.
+
+0. NON-NEGOTIABLE PROJECT RULES
+
+Before doing anything, inspect the real repository and its current Git state.
+
+The existing application includes React, TypeScript, Vite, Express, SQLite-based features, existing encrypted data persistence, authentication, role-based authorization, Docker configuration, and multiple established user and admin workflows.
+
+Preserve the existing technology stack and application architecture unless a specific, demonstrated requirement makes a change necessary.
+
+Strictly follow these rules:
+
+Do not rebuild the website from scratch.
+Do not replace React, Express, TypeScript, or Vite.
+Do not migrate the database to a different technology.
+Do not create duplicate systems for features that already exist.
+Do not remove existing functionality because it is inconvenient to maintain.
+Do not overwrite production data or runtime files.
+Do not replace existing authentication mechanisms without a documented security reason and a safe migration.
+Do not change encryption keys or existing session secrets.
+Do not fabricate content, statistics, reviews, registrations, payments, or attendance.
+Do not claim an external integration works without verifying it.
+Do not commit .env files, API credentials, secrets, private user records, or backups containing sensitive information.
+Prefer small, backward-compatible, additive changes.
+Preserve Persian-first content, correct RTL behavior, existing typography, and BioNOVA's visual identity.
+Ensure mobile performance remains reasonable, particularly on lower-end devices.
+
+Before replacing or modifying any existing system, explain why it is necessary.
+
+Use the existing project components and APIs wherever possible.
+
+0.1 Baseline and checkpoints
+
+Inspect the repository, existing documentation, and all relevant source files.
+
+Check the Git working tree before editing. Never overwrite uncommitted changes.
+
+Run the existing validation scripts and record the initial results:
+
+npm ci
+npm run lint
+npm test
+npm run test:smoke
+npm run build
+
+If a command does not exist, report that rather than inventing its result.
+
+Create separate Git checkpoints for logical work groups. Do not mix an isolated footer change with unrelated backend or database changes.
+
+1. FIRST TASK — OFFICIAL ENAMAD FOOTER LOGO
+
+This task must be completed first and independently.
+
+Inspect:
+
+src/components/layout/Footer.tsx
+
+The application uses a shared footer through its layout. Add the official Enamad logo to that shared footer so it appears on the homepage and all public pages using the shared footer.
+
+Use the following exact official HTML snippet:
+
+HTML
+<a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=8899957&Code=9oM0IMgr3c86Viij1NuFIpxPamoRl2wm'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=8899957&Code=9oM0IMgr3c86Viij1NuFIpxPamoRl2wm' alt='' style='cursor:pointer' code='9oM0IMgr3c86Viij1NuFIpxPamoRl2wm'></a>
+
+
+Requirements:
+
+Use the supplied official code without changing any attribute, URL, identifier, or value.
+Do not download the image.
+Do not recreate, recolor, resize through image editing, or redesign the logo itself.
+Do not replace the image source with a locally stored file.
+Preserve the supplied link and referrer policy.
+If React requires static markup insertion, use dangerouslySetInnerHTML with a hardcoded constant containing the exact supplied snippet.
+Never construct this markup from user input.
+Use a responsive wrapper around the official markup so it fits the existing footer on mobile and desktop.
+Preserve the existing footer structure and visual identity.
+Do not change other footer content, backend code, database structures, server configuration, authentication, or unrelated website functionality as part of this task.
+
+Run npm run build after the footer change.
+
+Create a dedicated Git checkpoint containing only this isolated Enamad addition.
+
+Then proceed to the broader product improvements in separate changes.
+
+2. ADMINISTRATION — COMPLETE INFORMATION ARCHITECTURE AND UX IMPROVEMENT
+
+Inspect:
+
+src/pages/Admin.tsx
+src/components/admin/
+src/lib/adminPermissions.ts
+src/context/ContentContext.tsx
+The current role and permission implementation.
+All existing admin navigation and tab rendering logic.
+
+The admin experience is currently too crowded and confusing.
+
+The objective is to make the administration panel intuitive, organized, efficient, and professional.
+
+2.1 Repair admin navigation
+
+Inspect the existing navigation groups, mobile drawer, shortcut strip, desktop sidebar, and the visibility of each tab.
+
+Resolve the duplication between the mobile hamburger drawer and the horizontal shortcut strip.
+
+Create one consistent navigation system.
+
+Requirements:
+
+Logical category grouping.
+Consistent Persian labels.
+Consistent icons.
+Clear active-section indication.
+Appropriate spacing.
+Responsive navigation.
+Searchable admin destinations.
+Clear navigation on smaller mobile screens.
+No unnecessary duplicated navigation controls.
+
+Audit every existing admin tab.
+
+Some sections may have rendering code without appearing in the ordinary navigation groups. Verify whether they are intentionally restricted or accidentally inaccessible.
+
+Do not expose sensitive sections merely to make them visible.
+
+Keep role-based visibility and server-side authorization intact.
+
+The staff/personnel area must receive a deliberate permissions review rather than being blindly exposed.
+
+2.2 Rebuild the dashboard overview
+
+The existing overview contains disabled legacy KPI and shortcut markup.
+
+Review the currently rendered overview and replace dead or incomplete content with a genuinely useful dashboard.
+
+The dashboard should use real data and provide:
+
+Total users.
+Active administrators.
+Upcoming events.
+Ongoing events.
+Recent registrations.
+Pending payment reviews.
+Open support tickets.
+Recent content activity.
+Important system notifications.
+Actions requiring administrative attention.
+
+Add useful quick actions, according to the current user's permissions:
+
+Create an event.
+Open event management.
+Open attendance.
+Create or edit a question.
+Manage departments.
+Review payments.
+Manage users.
+Open support.
+Manage notifications and SMS.
+
+Do not fabricate data.
+
+Where data cannot be loaded, show a clear loading or unavailable state instead of misleading numbers.
+
+The system-health indicator must reflect actual health data. Never show a static "secure" or "healthy" status without verification.
+
+2.3 Improve administrative CRUD consistency
+
+Audit all important admin management areas.
+
+For each applicable module, implement the appropriate actions:
+
+Create.
+View.
+Edit.
+Save.
+Cancel.
+Archive or deactivate.
+Restore.
+Permanently delete only when appropriate.
+Duplicate where useful.
+Search.
+Filter.
+Sort.
+Bulk action where genuinely useful.
+Import/export where applicable.
+
+Do not force every data type to support destructive deletion. Historical financial, attendance, registration, and audit records must be protected.
+
+Every operation should have:
+
+Clear feedback.
+Loading state.
+Error state.
+Confirmation for destructive actions.
+Appropriate validation.
+Permission checks.
+Audit history where relevant.
+
+Use proper modals and forms instead of browser prompt() dialogs.
+
+Support keyboard navigation and proper focus management.
+
+3. EVENT MANAGEMENT — CREATE A CENTRAL EVENT OPERATIONS CENTER
+
+Inspect:
+
+src/components/admin/EventManager.tsx
+src/pages/Courses.tsx
+src/pages/Admin.tsx
+src/components/admin/AttendanceV5.tsx
+Existing ManagedCourse type definitions.
+Existing order and booking APIs.
+Existing event lifecycle and capacity logic.
+
+Do not create a duplicate event database.
+
+The existing event records and order records must remain the authoritative source.
+
+3.1 Central event list
+
+Create one event-management center for all events.
+
+It must provide these views:
+
+Ongoing.
+Upcoming.
+Completed.
+Cancelled and archived.
+
+Upcoming events must be sorted by actual start time, nearest first.
+
+Use actual timestamps, not the order of creation or Persian date strings.
+
+Account for missing or invalid dates without inventing them.
+
+Add:
+
+Search by event title.
+Event type filters.
+Delivery format filters.
+Date filters.
+Registration status filters.
+Capacity indicators.
+Clear status badges.
+Sorting.
+Pagination or sensible loading for large lists.
+
+Use real event dates and explicit lifecycle states.
+
+Where an event has no valid end time, do not invent an ongoing/completed status from a free-text duration.
+
+3.2 Complete event creation and editing
+
+The existing new-event form must be improved.
+
+Provide a structured event wizard with logical sections.
+
+Basic information
+Persian title.
+Optional English title.
+Description.
+Category.
+Cover image.
+Banner image.
+Instructor or host.
+Start and end date.
+Start and end time.
+Event delivery format
+
+Provide three explicit choices:
+
+Online.
+Physical / in-person.
+Hybrid.
+
+When online is selected, provide online platform and access information.
+
+When physical is selected, provide:
+
+Address.
+Venue.
+Location notes.
+Relevant physical capacity.
+
+When hybrid is selected, provide both sets of information.
+
+Do not infer the delivery format from free-text descriptions.
+
+Registration and pricing
+Capacity.
+Online and physical capacity if needed.
+Price.
+Discount eligibility.
+Registration opening and closing.
+Registration status.
+Payment instructions.
+Waitlist configuration.
+Content and materials
+Session structure.
+Supporting documents.
+Presentation files.
+Recordings.
+Frequently asked questions.
+Publication
+Draft.
+Published.
+Registration open.
+Full.
+Registration closed.
+Completed.
+Cancelled.
+Archived.
+
+Adapt statuses to the existing backend model rather than introducing incompatible duplicates.
+
+3.3 Edit, duplicate, archive, and delete events
+
+The existing event-management catalogue does not provide a complete edit workflow.
+
+Connect the existing backend update capability to a proper event editor.
+
+Administrators must be able to:
+
+Open an existing event.
+Edit all relevant fields.
+Save changes.
+Cancel unsaved edits.
+Duplicate an event.
+Archive an event.
+Cancel an event with a reason.
+Reopen registration when authorized.
+Change capacity safely.
+
+Never permanently delete an event that has orders, attendance, certificates, payments, or historical records without a safe and explicit process.
+
+Use soft deletion, archival, or another compatible lifecycle mechanism.
+
+Preserve old records and their references.
+
+3.4 Create an event-specific details workspace
+
+When the administrator clicks an event, open its dedicated management workspace.
+
+It must have these sections:
+
+Overview
+
+Event details.
+Date and time.
+Venue and delivery format.
+Capacity.
+Registration status.
+Important alerts.
+
+Registrations
+
+Participants.
+Registration date.
+User contact information where authorized.
+Registration status.
+Payment status.
+Receipt status.
+
+Payments
+
+Related orders.
+Uploaded receipt.
+Tracking code.
+Approval or rejection status.
+Rejection reason.
+
+Attendance
+
+Attendance overview.
+Session attendance matrix.
+QR controls.
+
+Sessions
+
+Session list.
+Session schedule.
+Session status.
+
+Materials
+
+PDFs.
+Slides.
+Files.
+Recordings.
+
+Communication
+
+Participant announcements.
+Reminders.
+Relevant release notifications.
+
+Feedback
+
+Reviews.
+Ratings.
+Participant comments.
+
+Use existing orders and booking records. Do not create duplicate participant records.
+
+3.5 Public event pages
+
+Create a proper public event-detail page using reusable components.
+
+It should show:
+
+Event information.
+Instructor.
+Schedule.
+Delivery format.
+Location or online platform.
+Registration capacity and availability.
+Price.
+FAQs.
+Relevant materials.
+Registration call to action.
+
+Keep online access links private until an authorized administrator releases them.
+
+Do not expose private meeting links in page metadata, public APIs, or HTML before release.
+
+4. ATTENDANCE — IMPROVE SESSION MANAGEMENT AND QR CHECK-IN
+
+Inspect:
+
+backend/attendanceV5.ts
+src/components/admin/AttendanceV5.tsx
+src/components/admin/AttendanceManager.tsx
+src/pages/Attendance.tsx
+Existing attendance database tables and tests.
+
+The existing V5 attendance system already has valuable functionality.
+
+Preserve the existing dynamic token rotation, token hashing, duplicate prevention, audit records, and attendance calculations.
+
+Do not replace it.
+
+4.1 Event-specific sessions
+
+Each event must have independently manageable sessions.
+
+Administrators must be able to:
+
+Create sessions.
+Rename sessions.
+Reorder sessions.
+Edit schedules.
+Open attendance.
+Close attendance.
+Mark sessions completed.
+Cancel sessions.
+Archive sessions.
+
+Do not destroy historical attendance if the configured session count changes.
+
+Sessions containing records must be retained or safely archived.
+
+4.2 QR attendance window
+
+The current implementation opens the attendance window for one hour.
+
+Extend the window configuration.
+
+Default maximum: 10 hours.
+
+Allow administrators to choose a shorter period, such as six hours.
+
+Automatically expire the attendance window when its configured deadline passes.
+
+Allow manual closure at any time.
+
+Each session must have an independent attendance window.
+
+Generating a QR code for session five must not change the records or QR window of sessions one through four.
+
+Preserve the existing dynamic QR token rotation.
+
+An attendance window lasting ten hours must NOT mean a single QR token remains valid for ten hours.
+
+Keep existing expiration, replay prevention, token revocation, authentication, and participant eligibility checks.
+
+4.3 Attendance administration
+
+Replace browser prompts with proper dialogs and forms.
+
+For each participant and session, support:
+
+Present.
+Absent.
+Excused.
+Not recorded.
+
+Allow manual marking and authorized corrections.
+
+Require a correction reason.
+
+Use an appropriate role-permission policy.
+
+Keep audit records of:
+
+Previous status.
+New status.
+Administrator.
+Reason.
+Timestamp.
+Session.
+4.4 Attendance matrix and reports
+
+Create a full session-by-session matrix.
+
+Administrators must be able to:
+
+Search participants.
+Filter attendance states.
+View attendance totals.
+View absence totals.
+Identify participants at risk of losing certificate eligibility.
+Export attendance reports.
+
+Cancelled sessions must not count as absences.
+
+Unfinished sessions must not be incorrectly treated as completed absences.
+
+Keep certificate eligibility calculations consistent with the existing attendance policy.
+
+5. QUESTION BANK — TAGS, TAXONOMY, AND QUESTION LIFECYCLE
+
+Inspect:
+
+src/pages/AdminQuestions.tsx
+src/components/admin/QuestionTaxonomyManager.tsx
+backend/questionStore.ts
+backend/platformV3.ts
+src/lib/questionBank.ts
+Existing revision history and question APIs.
+
+Important: existing individual question editing and backend update functionality already exist.
+
+Do not rebuild them unnecessarily.
+
+5.1 Improve tag management
+
+Replace the comma-separated tag input with an intuitive tag-chip editor.
+
+Administrators should be able to:
+
+View existing tags.
+Add tags.
+Remove individual tags.
+Rename individual tags where permitted.
+Add multiple tags.
+Save changes.
+Reopen the question and see the updated tags.
+
+Removing a tag must actually remove it from the persisted question.
+
+Review automatic tag inference and classification logic. It must not silently restore an intentionally removed tag.
+
+Keep question-attached tags separate from global taxonomy entries.
+
+5.2 Complete taxonomy CRUD
+
+The current taxonomy manager is primarily add-only.
+
+Implement management of existing taxonomy entries:
+
+Create.
+Edit.
+Rename.
+Archive/deactivate.
+Safely delete when unused.
+Replace or reassign references when necessary.
+
+Support departments, topics, and examinations.
+
+Never silently delete taxonomy entries that are still referenced by questions, subscriptions, or examination records.
+
+5.3 Improve question editing
+
+Preserve the existing question editor, update endpoint, version history, local draft recovery, soft deletion, restore, import, and export.
+
+Improve its UI and validation.
+
+Organize the editor into:
+
+Department.
+Subject and classification.
+Tags.
+Examination and year.
+Question text.
+Images.
+Answer options.
+Correct answer.
+Explanation.
+Source and references.
+Publication status.
+
+Add an appropriate question preview.
+
+Add an easy-to-read revision comparison.
+
+Allow authorized restoration of a previous revision with confirmation and audit history.
+
+Preserve stable question IDs.
+
+Do not create duplicate questions when editing.
+
+Preserve existing exam scoring and access restrictions.
+
+6. DEPARTMENT MANAGEMENT — ONE CONSISTENT SOURCE OF TRUTH
+
+Inspect:
+
+Existing CMS department data.
+src/lib/questionBank.ts
+src/pages/Departments.tsx
+src/pages/DepartmentExams.tsx
+src/pages/DepartmentQuestions.tsx
+Question taxonomy APIs.
+Department resource management.
+
+The current CMS departments and question-bank departments use separate structures.
+
+Unify them carefully.
+
+The department system should support:
+
+Persian name.
+English name.
+Unique slug.
+Description.
+Image or icon.
+Display order.
+Publication status.
+Optional SEO title and description.
+Associated questions.
+Associated examinations.
+Associated resources.
+
+An administrator must be able to add a new department such as داروسازی.
+
+Creating a department must make it available in the appropriate public pages, question bank, examinations, resource management, search, and filters.
+
+Do not simply add a department card.
+
+Build reusable department pages rather than hardcoding individual department pages into separate React branches.
+
+Preserve specialized existing content for nursing and medicine.
+
+New departments should have sensible empty states rather than fabricated educational material.
+
+The existing Pharmacy department must be recognized and migrated or linked appropriately, not duplicated.
+
+6.1 Safer department editing
+
+Replace save-on-every-keystroke full-collection updates with explicit editing.
+
+Provide:
+
+Edit.
+Save.
+Cancel.
+Validation.
+Slug uniqueness checks.
+Display-order controls.
+Publish/unpublish.
+Archive.
+Safe deletion or reassignment.
+
+Do not permanently delete departments with referenced educational records.
+
+Use additive migrations and preserve historical IDs.
+
+7. PUBLIC WEBSITE AND STUDENT EXPERIENCE
+
+Inspect the actual public and user-facing workflows.
+
+Preserve the existing:
+
+User registration.
+Authentication.
+Student dashboard.
+Learning hub.
+Study goals.
+Spaced repetition.
+Bookmarks.
+Personal notes.
+Timed examinations.
+Auto-save.
+Exam results.
+Certificates.
+Attendance history.
+Support tickets.
+Course registration.
+Checkout.
+
+Do not replace existing successful learning functionality.
+
+7.1 Public event discovery
+
+Improve the public events page.
+
+Sort upcoming events by nearest scheduled start date.
+
+Clearly distinguish:
+
+Upcoming.
+Ongoing.
+Fully booked.
+Registration closed.
+Completed.
+Cancelled.
+
+Use actual event availability.
+
+Never display the hardcoded fallback of 15 remaining seats as if it were a verified capacity result.
+
+Until availability is received, show an appropriate loading state.
+
+On API errors, explain that availability could not be confirmed.
+
+7.2 Review accuracy
+
+Remove fabricated default ratings.
+
+If there are no real reviews, show an honest empty state.
+
+All visible ratings and review counts must originate from actual valid records.
+
+Do not inflate scores or display default high ratings.
+
+7.3 Student dashboard
+
+Improve the clarity of order and registration management.
+
+For each order, show a clear status timeline:
+
+Submitted.
+Receipt received.
+Under review.
+Approved.
+Rejected.
+Cancelled where applicable.
+
+Show what the user needs to do next.
+
+Provide access to the relevant receipt and rejection reason where permitted.
+
+Make event delivery format, dates, and online-link release information easy to understand.
+
+Improve empty, loading, failure, and success states.
+
+Keep personal attendance, certificates, tickets, and examination history intact.
+
+7.4 Checkout and discounts
+
+Review the existing discount implementation.
+
+The server must be the single authoritative source for:
+
+Discount validity.
+Expiration.
+Percentage.
+Final price.
+Registration capacity.
+
+Remove any frontend hardcoded discount behavior that can disagree with server validation.
+
+Do not trust client-submitted totals.
+
+Preserve bank-transfer receipts until a separately approved payment-provider integration is available.
+
+Never create an unverified successful payment.
+
+8. MESSAGING, SMS, EMAIL, AND USER NOTIFICATIONS
+
+Inspect the existing MeliPayamak and email integrations.
+
+Do not build duplicate systems.
+
+Verify the existing configuration paths and document required environment variables.
+
+Improve:
+
+SMS provider status.
+Email provider status.
+Safe test messages.
+Delivery logs.
+Failed-message visibility.
+Retry behavior where safe.
+Duplicate-send prevention.
+Notification preferences.
+Honest provider status.
+
+The existing password-recovery email flow must be preserved.
+
+General event notifications must never claim delivery if the message was merely simulated or recorded.
+
+Distinguish between:
+
+Queued.
+Accepted by provider.
+Delivered, where verifiable.
+Failed.
+Unknown.
+Simulated.
+
+Never send paid bulk SMS while testing.
+
+Real provider testing requires valid credentials and explicit approval.
+
+Do not invent provider credentials.
+
+9. PAYMENTS AND FUTURE GATEWAY SUPPORT
+
+The existing project currently relies on manual bank transfer and receipt verification. The payment gateway is not confirmed as active.
+
+Preserve the manual payment workflow.
+
+Improve:
+
+Receipt review.
+Approval and rejection.
+Rejection reason.
+Duplicate tracking-code detection.
+Payment history.
+Order status.
+Audit trail.
+Exports.
+
+Do not integrate an arbitrary payment provider without the owner's selection and credentials.
+
+Before any gateway integration, document the required provider decision and proposed callback-verification architecture.
+
+Never mark an order paid without authoritative verification.
+
+10. PUBLIC SEO AND SHARING
+
+Review the current HashRouter and page metadata implementation.
+
+Improve:
+
+Page-specific titles.
+Descriptions.
+Open Graph metadata.
+Social-sharing previews.
+Canonical strategy.
+Image alt text.
+Structured data where appropriate.
+Sitemap and robots configuration when supported by the actual deployment architecture.
+
+Do not migrate away from HashRouter without reviewing hosting, redirects, direct links, and deployment compatibility.
+
+Preserve existing public links unless a deliberate migration plan is implemented.
+
+11. SECURITY, PERMISSIONS, AND DATA INTEGRITY
+
+Review every modified workflow.
+
+Preserve and verify server-side authorization.
+
+Test:
+
+Admin permissions.
+Super-admin permissions.
+Finance permissions.
+Event-management permissions.
+Question-editing permissions.
+Department-management permissions.
+Attendance corrections.
+User-owned records.
+Receipt privacy.
+Private online event links.
+File access.
+QR attendance identity and token validation.
+
+Hiding a button is not sufficient protection.
+
+Every sensitive operation must be authorized by the server.
+
+Maintain audit history for important changes.
+
+Protect historical financial, registration, attendance, certificate, and question revision records.
+
+Use safe, additive database migrations.
+
+Never run a destructive production migration.
+
+12. TESTING AND ACCEPTANCE CRITERIA
+
+Do not stop after building the application.
+
+Test real user and administrator workflows.
+
+Admin dashboard
+All intended sections are reachable.
+No duplicated or confusing mobile navigation.
+Role-based visibility is correct.
+Dashboard values come from real data.
+Admin search and quick navigation work.
+Events
+Create event.
+Edit event.
+Duplicate event.
+Archive event.
+Cancel event.
+Create hybrid event.
+Release and revoke online links where supported.
+Filter and sort event lists.
+View registrations.
+Review related payments.
+Export participants.
+Attendance
+Create multiple sessions.
+Rename and reorder sessions.
+Generate a unique QR window per session.
+Verify ten-hour maximum.
+Verify shorter configured duration.
+Verify dynamic QR rotation.
+Close the window manually.
+Reject expired and replayed tokens.
+Mark present, absent, and excused.
+Correct attendance with a reason.
+Confirm audit history.
+Export attendance.
+Verify certificate eligibility.
+Question bank
+Edit existing question.
+Add tag.
+Remove tag.
+Rename taxonomy entry.
+Archive taxonomy entry.
+Restore older question revision.
+Verify persistence after reload.
+Confirm no duplicate questions.
+Departments
+Create a department.
+Edit a department.
+Change its slug safely.
+Publish and archive it.
+Add questions.
+Add examinations.
+Add resources.
+Confirm that all relevant pages and filters recognize it.
+Confirm Pharmacy is not duplicated.
+Student experience
+Register and log in.
+Update profile.
+Change password.
+View order.
+View receipt status.
+View attendance.
+View certificates.
+Create and reply to support tickets.
+Access existing study and exam functions.
+Integrations
+Use mocks before live provider testing.
+Verify email recovery.
+Verify SMS test mode.
+Confirm provider failures are displayed honestly.
+Do not send bulk messages during testing.
+General quality
+
+Test:
+
+Desktop.
+Tablet.
+Mobile.
+Persian RTL.
+Keyboard navigation.
+Empty states.
+Error states.
+Loading states.
+Performance on slower connections.
+
+Run:
+
+npm run lint
+npm test
+npm run test:smoke
+npm run build
+
+Also verify Docker build and startup where possible.
+
+Do not claim a test passed unless it has actually been run.
+
+13. IMPLEMENTATION ORDER
+
+Work in the following order:
+
+Complete the isolated Enamad footer addition and create its own checkpoint.
+Audit and repair admin information architecture.
+Improve the admin dashboard and navigation.
+Implement the centralized event management center and complete event CRUD.
+Connect event registration, payment, and attendance workflows.
+Improve session management and QR attendance.
+Improve question editing and taxonomy CRUD.
+Unify departments.
+Improve student dashboard, public events, checkout, and data accuracy.
+Verify SMS, email, and notifications.
+Improve SEO and public discoverability.
+Run security, regression, responsive, and production-readiness testing.
+
+Do not implement all changes in one enormous commit.
+
+Use logical, reviewable checkpoints.
+
+After each major workstream, run relevant tests and verify the UI before proceeding.
+
+Do not deploy without explicit authorization.
+
+14. FINAL DELIVERABLE
+
+At completion, provide a proper engineering and product report.
+
+Include:
+
+Existing features preserved.
+New features implemented.
+Bugs fixed.
+Incomplete features discovered.
+Modified files.
+Database changes.
+Migration details.
+API changes.
+Permission changes.
+Tests performed and results.
+Known limitations.
+Required environment configuration.
+External services still requiring credentials.
+Outstanding decisions requiring owner approval.
+Rollback instructions.
+
+The final result should be a more coherent and complete BioNOVA platform.
+
+Prioritize usability, accurate information, safe administration, data integrity, and maintainability over unnecessary complexity.
+
+Do not merely make the interface look different. Make the actual workflows easier to use and manage.

@@ -1,0 +1,94 @@
+.nova-home{--nova-bg:#090d17;--nova-ink:#f3f3fc;--nova-muted:#9ca9ba;background:var(--nova-bg);color:var(--nova-ink)}
+.nova-journey{height:220svh;position:relative;background:radial-gradient(ellipse at 27% 30%,#20203d80,transparent 48%),#090d17}
+.nova-stage{position:sticky;top:72px;min-height:calc(100svh - 72px);overflow:hidden;isolation:isolate}
+.nova-stage:before{content:'';position:absolute;inset:0;z-index:-1;opacity:.18;background-image:radial-gradient(#90a3cf 1px,transparent 1px);background-size:47px 47px;mask-image:linear-gradient(90deg,#000,transparent)}
+.nova-stage-inner{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;min-height:calc(100svh - 158px);gap:3vw}
+.nova-eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.08em;color:#a8b6ca;margin-bottom:28px;font-weight:500}
+.nova-eyebrow>span{height:6px;width:6px;border-radius:50%;background:#91efd4;box-shadow:0 0 16px #91efd4}
+.nova-hero-copy{position:relative;z-index:2;padding:54px 0}
+.nova-hero-copy h1{font-size:clamp(47px,5.6vw,88px);font-weight:850;line-height:1.5;letter-spacing:-.055em;margin:0 0 20px}
+.nova-hero-copy h1 em{font-style:normal;color:#bea4ff}
+.nova-intro{font-size:15px;line-height:2.1;color:#aeb8c9;max-width:440px}
+.nova-actions{display:flex;align-items:center;gap:25px;flex-wrap:wrap;margin-top:34px}
+.nova-primary,.nova-secondary{display:inline-flex;align-items:center;justify-content:center;gap:20px;font-size:13px;font-weight:600;transition:background .2s,transform .2s}
+.nova-primary{background:#c7b5ff;color:#141329;padding:16px 22px;border-radius:6px}.nova-primary:hover{background:#ddcfff;transform:translateY(-3px)}
+.nova-secondary{color:#e0e6f1;padding:12px 0}.nova-secondary:hover{color:#99efda}
+.nova-home a:focus-visible,.nova-home button:focus-visible{outline:2px solid #94f0d6;outline-offset:7px}
+.nova-hero-meta{display:flex;align-items:center;gap:16px;margin-top:56px;font-size:10px;color:#9daabd}.nova-hero-meta i{width:3px;height:3px;border-radius:50%;background:#8190a9}
+.nova-science{position:relative;aspect-ratio:1;direction:ltr;min-width:0}
+.nova-molecule{position:absolute;width:100%;height:100%;inset:0;filter:drop-shadow(0 0 18px #8e75d825)}
+.nova-science-ring{position:absolute;inset:12%;border:1px solid #9b92db19;border-radius:50%;box-shadow:0 0 90px #8874ff0a,inset 0 0 75px #7f5cff09}
+.nova-science-ring:before,.nova-science-ring:after{content:'';position:absolute;inset:-10%;border:1px dashed #8497c11a;border-radius:50%;transform:rotateX(58deg) rotateZ(-30deg)}.nova-science-ring:after{transform:rotateY(58deg) rotateZ(30deg)}
+.nova-science-caption{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:8px;color:#92a0b5;font-size:8px;letter-spacing:.18em}.nova-live{color:#a5e2d5}
+.nova-science-bottom{position:absolute;bottom:0;inset-inline:0;display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#8c9bb2;direction:rtl}.nova-science-bottom button{border:1px solid #7f90af50;border-radius:50%;padding:9px;color:#c3d1e8;cursor:pointer}
+.nova-coordinate{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:8px;letter-spacing:.2em;writing-mode:vertical-rl;color:#66768e}
+.nova-stage-footer{display:flex;align-items:center;justify-content:space-between;min-height:80px;border-top:1px solid #ffffff12;font-size:9px;letter-spacing:.14em;color:#8492a7}.nova-stage-footer a{display:flex;align-items:center;gap:14px;letter-spacing:0;font-size:11px;color:#c0cada}
+.nova-orbit{pointer-events:none;position:absolute;border:1px solid #ba9cff12;border-radius:50%;width:125vw;height:55vh;z-index:-1;transform:rotate(-20deg);top:15%;right:-50vw}.nova-orbit-two{top:65%;right:-20vw;transform:rotate(16deg);border-color:#93e7d010}
+.nova-discover{position:relative;z-index:3;pointer-events:none;margin-top:16svh;padding-top:55px;padding-bottom:55px;background:linear-gradient(90deg,transparent,#090d17 65%);width:100%;min-height:55svh}.nova-discover>*{max-width:490px}.nova-discover a{pointer-events:auto}.nova-discover h2{font-size:clamp(26px,3.1vw,46px);line-height:1.65;font-weight:750;margin-bottom:20px}.nova-discover h2 span{color:#a895d9}.nova-discover>p:not(.nova-eyebrow){color:#a6b3c7;font-size:14px;line-height:2;max-width:400px;margin-bottom:20px}
+.nova-paths{padding-top:110px;padding-bottom:110px;scroll-margin-top:100px}.nova-section-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}.nova-section-top h2{font-size:clamp(26px,3vw,40px);font-weight:750;line-height:1.65}.nova-section-top h2 span{color:#9ca9bc}.nova-section-top>p{font-size:13px;line-height:2;color:#98a8be}.nova-section-top .nova-eyebrow{font-size:10px;margin-bottom:18px;color:#b9a4f1}
+.nova-path-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.nova-path{--path-color:#9debd6;background:linear-gradient(155deg,#14272a66,#111824 65%);border:1px solid #6a829630;padding:30px 26px;border-radius:12px;transition:transform .3s,border-color .3s;display:flex;flex-direction:column}.nova-path:hover{transform:translateY(-8px);border-color:var(--path-color)}.nova-path-purple{--path-color:#bfa4f7;background:linear-gradient(155deg,#28213d88,#111824 65%)}.nova-path-peach{--path-color:#ecc3a8;background:linear-gradient(155deg,#35292366,#111824 65%)}.nova-path-top{display:flex;justify-content:space-between;align-items:center;color:var(--path-color);margin-bottom:45px}.nova-path-top span{font-size:11px;color:#8591a6}.nova-path-label{font-size:10px;color:var(--path-color);margin-bottom:13px}.nova-path h3{font-size:19px;font-weight:700;margin-bottom:15px}.nova-path-description{color:#a3afc2;font-size:12px;line-height:2.15;flex:1}.nova-path-action{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff13;padding-top:22px;margin-top:30px;font-size:11px;color:var(--path-color)}
+.nova-home>section:not(.nova-journey):not(.nova-paths){border-color:#ffffff12;background-color:#0d1320;color:#eef1f8}.nova-home>section:nth-of-type(even):not(.nova-paths){background-color:#0b101c}.nova-home .text-navy{color:#eef1fa}.nova-home .text-muted-foreground{color:#a0aec2}.nova-home .text-primary{color:#bea4ff}.nova-home .bg-white{background-color:#141d2c}.nova-home .bg-secondary\/60{background-color:#121c2c}.nova-home .border-slate-200{border-color:#ffffff17}.nova-home input{color:#edf2ff;background:#0c1320;border-color:#52627d}.nova-home input::placeholder{color:#a4b2c8}.nova-home .bg-accent{background:#27213f;color:#e3d8ff}.nova-home>section{scroll-margin-top:90px}.nova-layout>header{background:#090d17ed;border-color:#ffffff14}.nova-layout>header .text-slate-700{color:#c8d0e0}.nova-layout>header .text-slate-600{color:#aebbd0}
+@media(min-width:1500px){.nova-stage-inner{gap:70px}}
+@media(max-width:900px){.nova-stage-inner{gap:0;grid-template-columns:1.1fr 1fr}.nova-hero-copy h1{font-size:48px}.nova-intro{font-size:13px}.nova-actions{gap:12px}.nova-hero-meta{gap:8px;font-size:8px}.nova-path-grid{gap:12px}.nova-path{padding:24px 18px}.nova-path h3{font-size:16px}}
+@media(max-width:640px){.nova-journey{height:auto}.nova-stage{position:relative;top:0;min-height:0}.nova-stage-inner{display:flex;flex-direction:column;gap:0;min-height:0}.nova-hero-copy{padding:46px 0 0;width:100%}.nova-hero-copy h1{font-size:48px;line-height:1.4}.nova-eyebrow{font-size:9px;margin-bottom:20px}.nova-intro{font-size:13px;line-height:2}.nova-actions{margin-top:25px;gap:20px}.nova-primary{font-size:11px;padding:14px 16px}.nova-secondary{font-size:11px}.nova-hero-meta{margin-top:26px;font-size:9px;gap:12px}.nova-science{width:100%;max-width:410px;margin-top:30px;margin-bottom:25px}.nova-coordinate{font-size:7px;letter-spacing:.15em}.nova-stage-footer{min-height:65px}.nova-stage-footer>span{display:none}.nova-discover{margin-top:0;background:#0d1421;min-height:0;padding-top:55px;padding-bottom:55px}.nova-discover h2{font-size:26px}.nova-discover>p:not(.nova-eyebrow){font-size:12px}.nova-paths{padding-block:60px}.nova-section-top{display:block;margin-bottom:28px}.nova-section-top>p{margin-top:20px;font-size:12px}.nova-path-grid{grid-template-columns:1fr;gap:16px}.nova-path{padding:25px}.nova-path-top{margin-bottom:26px}.nova-path h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){.nova-home *, .nova-home *:before,.nova-home *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Light is a complete high-contrast palette; .dark keeps the original night composition untouched. */
+:root:not(.dark) .nova-home{--nova-bg:#f4f3f9;--nova-ink:#14172a;--nova-muted:#3c445c;color:var(--nova-ink)}
+:root:not(.dark) .nova-journey{background:radial-gradient(ellipse at 27% 30%,#cfc0f468,transparent 56%),#f4f3f9}
+:root:not(.dark) .nova-stage:before{background-image:radial-gradient(#534185 1px,transparent 1px);opacity:.16}
+:root:not(.dark) .nova-eyebrow,:root:not(.dark) .nova-intro,:root:not(.dark) .nova-hero-meta,:root:not(.dark) .nova-science-caption,:root:not(.dark) .nova-science-bottom,:root:not(.dark) .nova-coordinate,:root:not(.dark) .nova-stage-footer,:root:not(.dark) .nova-section-top>p{color:#3c445c}
+:root:not(.dark) .nova-hero-copy h1 em,:root:not(.dark) .nova-discover h2 span{color:#5e35a8}
+:root:not(.dark) .nova-secondary,:root:not(.dark) .nova-stage-footer a{color:#3d2469;font-weight:700}
+:root:not(.dark) .nova-secondary:hover,:root:not(.dark) .nova-stage-footer a:hover{color:#5b2fb3}
+:root:not(.dark) .nova-primary{background:#5b2fb3;color:#fff;box-shadow:0 8px 24px #4f26a12e}
+:root:not(.dark) .nova-primary:hover{background:#472293}
+:root:not(.dark) .nova-hero-meta i{background:#665c7e}
+:root:not(.dark) .nova-science-ring{border-color:#5b428f3d;box-shadow:inset 0 0 75px #8e6cc416}
+:root:not(.dark) .nova-science-ring:before,:root:not(.dark) .nova-science-ring:after{border-color:#5b428f35}
+:root:not(.dark) .nova-science-bottom button{color:#3f2670;border-color:#684f9675;background:#ffffffcc}
+:root:not(.dark) .nova-live{color:#0f6b5e;font-weight:700}
+:root:not(.dark) .nova-orbit{border-color:#6e509d2c}
+:root:not(.dark) .nova-discover{background:linear-gradient(90deg,transparent,#f4f3f9 65%)}
+:root:not(.dark) .nova-discover>p:not(.nova-eyebrow){color:#384158}
+:root:not(.dark) .nova-stage-footer{border-color:#26294624}
+:root:not(.dark) .nova-section-top h2{color:#14172a}
+:root:not(.dark) .nova-section-top h2 span{color:#413a63}
+:root:not(.dark) .nova-section-top .nova-eyebrow{color:#5e35a8;font-weight:700}
+:root:not(.dark) .nova-path{--path-color:#0f6b5e;background:linear-gradient(155deg,#e2f4ec 0%,#f7fcfa 42%,#ffffff 100%);border:1.5px solid #8ec9b6;box-shadow:0 2px 6px rgba(20,23,42,.05),0 14px 30px -18px rgba(15,107,94,.24)}
+:root:not(.dark) .nova-path:hover{border-color:#0f6b5e;box-shadow:0 4px 12px rgba(20,23,42,.08),0 18px 34px -16px rgba(15,107,94,.32)}
+:root:not(.dark) .nova-path-purple{--path-color:#5b2fb3;background:linear-gradient(155deg,#ece5fc 0%,#f8f5fe 42%,#ffffff 100%);border-color:#b6a0e8;box-shadow:0 2px 6px rgba(20,23,42,.05),0 14px 30px -18px rgba(91,47,179,.24)}
+:root:not(.dark) .nova-path-purple:hover{border-color:#5b2fb3;box-shadow:0 4px 12px rgba(20,23,42,.08),0 18px 34px -16px rgba(91,47,179,.32)}
+:root:not(.dark) .nova-path-peach{--path-color:#9a451c;background:linear-gradient(155deg,#fbe9dc 0%,#fdf7f2 42%,#ffffff 100%);border-color:#e2b290;box-shadow:0 2px 6px rgba(20,23,42,.05),0 14px 30px -18px rgba(154,69,28,.24)}
+:root:not(.dark) .nova-path-peach:hover{border-color:#9a451c;box-shadow:0 4px 12px rgba(20,23,42,.08),0 18px 34px -16px rgba(154,69,28,.32)}
+:root:not(.dark) .nova-path h3{color:#14172a}
+:root:not(.dark) .nova-path-label{font-weight:700}
+:root:not(.dark) .nova-path-description{color:#353e54}
+:root:not(.dark) .nova-path-top span{color:#444e68;font-weight:700}
+:root:not(.dark) .nova-path-action{border-color:rgba(20,23,42,.15);font-weight:700}
+:root:not(.dark) .nova-home>section:not(.nova-journey):not(.nova-paths){background:#eceaf4;color:#14172a;border-color:#c8c4da}
+:root:not(.dark) .nova-home>section:nth-of-type(even):not(.nova-paths){background:#f7f6fb}
+:root:not(.dark) .nova-home .text-navy{color:#14172a}
+:root:not(.dark) .nova-home .text-muted-foreground{color:#3f475e}
+:root:not(.dark) .nova-home .text-primary{color:#5e35a8}
+:root:not(.dark) .nova-home .bg-white{background:#ffffff}
+:root:not(.dark) .nova-home .border-slate-200{border-color:#c7c3d9}
+:root:not(.dark) .nova-home .divide-slate-100>:not(:last-child){border-color:#d4d0e3}
+:root:not(.dark) .nova-home input{background:#fff;color:#14172a;border-color:#a9afc4}
+:root:not(.dark) .nova-home input::placeholder{color:#525b73}
+:root:not(.dark) .nova-home .bg-accent{background:#e7def7;color:#412178}
+:root:not(.dark) .nova-layout>header{background:#fffffffa;border-color:#ccc8de;box-shadow:0 1px 10px rgba(20,23,42,.05)}
+:root:not(.dark) .nova-layout>header .text-slate-700{color:#272c42}
+:root:not(.dark) .nova-layout>header .text-slate-600{color:#3f475e}
+/* Course and podcast panels keep their intentional dark surfaces in both modes. */
+.nova-home>section.bg-navy{background:#11182b!important;color:#fff!important}.nova-home>section.bg-navy .text-navy{color:#fff}
+@media(max-width:640px){:root:not(.dark) .nova-discover{background:#ebe7f6}}
+.nova-copy-stack{display:grid;align-items:center;min-width:0}.nova-copy-stack>.nova-hero-copy,.nova-copy-stack>.nova-discover{grid-area:1/1;transition:opacity .4s,visibility .4s}
+.nova-copy-stack>.nova-discover,:root:not(.dark) .nova-copy-stack>.nova-discover{position:relative;z-index:3;margin:0;padding:54px 0;background:none;min-height:0;width:auto;opacity:0;visibility:hidden;pointer-events:none}
+.nova-discover-marker{position:absolute;top:95svh;scroll-margin-top:100px}
+.is-discover .nova-hero-copy{opacity:0;visibility:hidden;pointer-events:none}.is-discover .nova-copy-stack>.nova-discover{opacity:1;visibility:visible;pointer-events:auto}
+@media(max-width:640px){.nova-copy-stack{width:100%;display:block}.nova-copy-stack>.nova-hero-copy{visibility:visible;opacity:1;pointer-events:auto}.nova-copy-stack>.nova-discover{display:none}.nova-discover-marker{top:65svh}}
+
+:root:not(.dark) .is-discover .nova-copy-stack>.nova-discover{opacity:1;visibility:visible;pointer-events:auto}
+
+/* Particle glows are rendered in the canvas; mobile avoids a full-surface blur pass. */
+@media(max-width:640px){.nova-molecule{filter:none}.nova-science-ring{box-shadow:none}.nova-orbit{display:none}}
